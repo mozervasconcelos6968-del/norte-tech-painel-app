@@ -24,8 +24,8 @@ const PANEL_HOSTS = [
 // não baixa blob: sozinha.
 const INJECTED_JS = `
 (function () {
-  if (window.__norteTechDownloadHook) return true;
-  window.__norteTechDownloadHook = true;
+  if (window.__norteCodersDownloadHook) return true;
+  window.__norteCodersDownloadHook = true;
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[download]') : null;
     if (!a || !a.href || a.href.indexOf('blob:') !== 0) return;
@@ -164,7 +164,7 @@ export default function App() {
           }}
           onHttpError={() => setLoading(false)}
           pullToRefreshEnabled
-          userAgent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 NorteCodersPainel/1.0.1"
+          userAgent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 NorteCodersPainel/1.0.2"
         />
       )}
       {loading && !error ? (
