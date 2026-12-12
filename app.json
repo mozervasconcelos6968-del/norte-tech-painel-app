@@ -1,30 +1,38 @@
 {
   "expo": {
-    "name": "Norte Tech",
+    "name": "Norte Coders",
     "slug": "norte-tech-painel",
     "scheme": "norte-tech-painel",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "icon": "./assets/icon.png",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "cover",
-      "backgroundColor": "#0d1420"
+      "backgroundColor": "#000000"
     },
     "android": {
       "package": "com.nortetech.painel",
-      "versionCode": 1,
-      "permissions": ["INTERNET", "ACCESS_NETWORK_STATE"],
+      "versionCode": 2,
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0d1420"
+        "backgroundColor": "#000000"
       }
     },
     "plugins": [
       [
         "expo-build-properties",
-        { "android": { "kotlinVersion": "1.9.25", "usesCleartextTraffic": true } }
+        {
+          "android": {
+            "kotlinVersion": "1.9.25",
+            "usesCleartextTraffic": true
+          }
+        }
       ]
     ]
   }

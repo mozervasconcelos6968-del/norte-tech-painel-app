@@ -1,4 +1,4 @@
-# Norte Tech — Painel
+# Norte Coders — Painel
 
 App Android do Painel IPTV da Norte TV: abre
 https://norte-tv-painel-iptv.pages.dev/ em tela cheia, com sessão

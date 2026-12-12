@@ -1,4 +1,4 @@
-# Build gratuito do APK do app Norte Tech (Painel IPTV em tela cheia)
+# Build gratuito do APK do app Norte Coders (Painel IPTV em tela cheia)
 # via GitHub Actions. Assinatura de release pelos secrets
 # ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS
 # e ANDROID_KEY_PASSWORD; sem eles, sai com assinatura de debug.
@@ -100,5 +100,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: norte-tech-painel-v1.0.0
+          name: norte-coders-painel-v1.0.1
           path: android/app/build/outputs/apk/release/app-release.apk

@@ -122,7 +122,7 @@ export default function App() {
       <StatusBar barStyle="light-content" backgroundColor="#0d1420" />
       {error ? (
         <View style={styles.center}>
-          <Text style={styles.title}>Norte Tech</Text>
+          <Text style={styles.title}>Norte Coders</Text>
           <Text style={styles.text}>
             Não foi possível carregar o painel. Confira sua internet e tente de novo.
           </Text>
@@ -164,7 +164,7 @@ export default function App() {
           }}
           onHttpError={() => setLoading(false)}
           pullToRefreshEnabled
-          userAgent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 NorteTechPainel/1.0.0"
+          userAgent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 NorteCodersPainel/1.0.1"
         />
       )}
       {loading && !error ? (
