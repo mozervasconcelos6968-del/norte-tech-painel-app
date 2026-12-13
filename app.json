@@ -1,9 +1,9 @@
 {
   "expo": {
-    "name": "Norte Coders",
+    "name": "Norte Painel",
     "slug": "norte-tech-painel",
     "scheme": "norte-tech-painel",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "icon": "./assets/icon.png",
@@ -14,7 +14,7 @@
     },
     "android": {
       "package": "com.nortetech.painel",
-      "versionCode": 3,
+      "versionCode": 4,
       "permissions": [
         "INTERNET",
         "ACCESS_NETWORK_STATE"

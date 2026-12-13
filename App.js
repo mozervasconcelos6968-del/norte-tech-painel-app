@@ -13,7 +13,12 @@ import { WebView } from 'react-native-webview';
 import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 
-const PANEL_URL = 'https://norte-tv-painel-iptv.pages.dev/';
+// Cache-busting: cada abertura carrega o painel mais novo, sem cache antigo.
+const PANEL_URL = 'https://norte-tv-painel-iptv.pages.dev/?app=' + Date.now();
+// Atualização automática do próprio app: compara com version.json do repo.
+const APP_VERSION_CODE = 4;
+const VERSION_URL =
+  'https://raw.githubusercontent.com/mozervasconcelos6968-del/norte-tech-painel-app/main/version.json';
 const PANEL_HOSTS = [
   'norte-tv-painel-iptv.pages.dev',
   'mozervasconcelos6968-del.github.io',
@@ -65,6 +70,17 @@ export default function App() {
   const [canGoBack, setCanGoBack] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [update, setUpdate] = useState(null);
+
+  // Ao abrir, verifica se saiu versão nova do app e oferece atualizar.
+  useEffect(() => {
+    fetch(VERSION_URL + '?t=' + Date.now())
+      .then((r) => r.json())
+      .then((v) => {
+        if (v && v.versionCode > APP_VERSION_CODE && v.url) setUpdate(v);
+      })
+      .catch(() => {});
+  }, []);
 
   // Botão voltar do Android: navega dentro do painel antes de fechar.
   useEffect(() => {
@@ -122,7 +138,7 @@ export default function App() {
       <StatusBar barStyle="light-content" backgroundColor="#0d1420" />
       {error ? (
         <View style={styles.center}>
-          <Text style={styles.title}>Norte Coders</Text>
+          <Text style={styles.title}>Norte Painel</Text>
           <Text style={styles.text}>
             Não foi possível carregar o painel. Confira sua internet e tente de novo.
           </Text>
@@ -146,7 +162,7 @@ export default function App() {
           domStorageEnabled
           sharedCookiesEnabled
           thirdPartyCookiesEnabled
-          cacheEnabled
+          cacheEnabled={false}
           allowsInlineMediaPlayback
           mediaPlaybackRequiresUserAction={false}
           setSupportMultipleWindows={false}
@@ -164,9 +180,25 @@ export default function App() {
           }}
           onHttpError={() => setLoading(false)}
           pullToRefreshEnabled
-          userAgent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 NorteCodersPainel/1.0.2"
+          userAgent="Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36 NortePainel/1.0.3"
         />
       )}
+      {update ? (
+        <View style={styles.updateBar}>
+          <Text style={styles.updateText}>
+            Nova versão {update.version} disponível
+          </Text>
+          <TouchableOpacity
+            style={styles.updateButton}
+            onPress={() => Linking.openURL(update.url).catch(() => {})}
+          >
+            <Text style={styles.buttonText}>Atualizar</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => setUpdate(null)}>
+            <Text style={styles.updateClose}>Depois</Text>
+          </TouchableOpacity>
+        </View>
+      ) : null}
       {loading && !error ? (
         <View style={styles.loading} pointerEvents="none">
           <ActivityIndicator size="large" color="#2f7bff" />
@@ -203,4 +235,27 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   buttonText: { color: '#ffffff', fontSize: 16, fontWeight: 'bold' },
+  updateBar: {
+    position: 'absolute',
+    left: 12,
+    right: 12,
+    bottom: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#12233d',
+    borderColor: '#d4a017',
+    borderWidth: 1,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  updateText: { color: '#ffffff', fontSize: 15, fontWeight: 'bold', flex: 1 },
+  updateButton: {
+    backgroundColor: '#d4a017',
+    paddingHorizontal: 16,
+    paddingVertical: 9,
+    borderRadius: 10,
+    marginRight: 12,
+  },
+  updateClose: { color: '#c7d2e0', fontSize: 15 },
 });
